@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - LibraryProject{% endblock %}
+
+{% block extra_css %}
+<style>
+    .login-container {
+        max-width: 400px;
+        margin: 2rem auto;
+        padding: 0;
+    }
+    .login-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    .login-header h1 {
+        color: #333;
+        margin: 0;
+        font-size: 2rem;
+    }
+    .login-header p {
+        color: #666;
+        margin: 0.5rem 0 0 0;
+    }
+    .btn-login {
+        width: 100%;
+    }
+    .links {
+        text-align: center;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #eee;
+    }
+    .links a {
+        color: #667eea;
+        text-decoration: none;
+        margin: 0 0.5rem;
+    }
+    .links a:hover {
+        text-decoration: underline;
+    }
+    .test-accounts {
+        margin-top: 2rem;
+        padding: 1rem;
+        background: #f8f9fa;
+        border-radius: 5px;
+        font-size: 0.9rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <div class="login-header">
+        <h1>🔐 Login</h1>
+        <p>Welcome back to LibraryProject</p>
+    </div>
+
+    {% if request.GET.next %}
+    <div class="alert alert-info">
+        <strong>Login Required:</strong> Please log in to access the requested page.
+    </div>
+    {% endif %}
+
+    {% if form.errors %}
+    <div class="alert alert-danger">
+        {% for field in form %}
+            {% for error in field.errors %}
+                <div>{{ error }}</div>
+            {% endfor %}
+        {% endfor %}
+        {% for error in form.non_field_errors %}
+            <div>{{ error }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="{{ form.username.id_for_label }}">Username:</label>
+            {{ form.username }}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ form.password.id_for_label }}">Password:</label>
+            {{ form.password }}
+        </div>
+        
+        {% if request.GET.next %}
+            <input type="hidden" name="next" value="{{ request.GET.next }}" />
+        {% endif %}
+        
+        <button type="submit" class="btn btn-login">Login</button>
+    </form>
+
+    <div class="links">
+        <a href="{% url 'relationship_app:register' %}">📝 Don't have an account? Register</a>
+        <br><br>
+        <a href="/">🏠 Back to Home</a>
+    </div>
+
+    <div class="test-accounts">
+        <strong>🔑 Test Accounts:</strong><br>
+        • <code>viewer_user</code> / <code>testpass123</code> (View only)<br>
+        • <code>editor_user</code> / <code>testpass123</code> (View, Create, Edit)<br>
+        • <code>admin_user</code> / <code>testpass123</code> (Full access)
+    </div>
+</div>
+{% endblock %}

@@ -2,6 +2,9 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
+    # Home page for bookshelf app
+    path('', views.bookshelf_home, name='bookshelf_home'),
+    
     # Book management URLs with permissions
     path('books/', views.book_list, name='book_list'),
     path('books/create/', views.book_create, name='book_create'),

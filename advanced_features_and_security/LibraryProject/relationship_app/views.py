@@ -4,11 +4,19 @@ from django.views.generic import ListView
 from django.contrib.auth import login
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.views import LoginView, LogoutView
-from django.contrib.auth.decorators import user_passes_test, permission_required
+from django.contrib.auth.decorators import user_passes_test, permission_required, login_required
 from django.contrib.auth.decorators import permission_required
+from django.contrib import messages
 from .models import Book, Library, Author
+from .forms import BookForm, AuthorForm, LibraryForm, BookSearchForm, CustomUserCreationForm
 
 # Create your views here.
+
+def home(request):
+    """
+    Home view for the relationship_app
+    """
+    return render(request, 'relationship_app/home.html')
 
 def list_books(request):
     """
@@ -106,20 +114,52 @@ def register(request):
     """
     if request.method == 'POST':
         # User submitted the registration form
-        form = UserCreationForm(request.POST)
+        form = CustomUserCreationForm(request.POST)
         
         if form.is_valid():
             # Form data is valid, create the user
             user = form.save()
             
+            # Assign default book management permissions to new users
+            from django.contrib.auth.models import Permission
+            from django.contrib.contenttypes.models import ContentType
+            from bookshelf.models import Book
+            
+            # Get book content type
+            book_content_type = ContentType.objects.get_for_model(Book)
+            
+            # List of permissions to assign
+            permission_codenames = ['can_view', 'can_create', 'can_edit', 'can_delete']
+            
+            assigned_permissions = []
+            for codename in permission_codenames:
+                try:
+                    permission = Permission.objects.get(
+                        codename=codename, 
+                        content_type=book_content_type
+                    )
+                    user.user_permissions.add(permission)
+                    assigned_permissions.append(f'bookshelf.{codename}')
+                except Permission.DoesNotExist:
+                    print(f"Warning: Permission {codename} not found for Book model")
+            
+            if assigned_permissions:
+                print(f"Assigned permissions to {user.username}: {', '.join(assigned_permissions)}")
+            
+            # Add success message
+            messages.success(request, f'Account created successfully for {user.username}! You now have book management permissions.')
+            
             # Automatically log in the newly registered user
             login(request, user)
             
-            # Redirect to a success page (you can change this URL)
-            return redirect('relationship_app:list_books')
+            # Redirect to a success page
+            return redirect('relationship_app:home')
+        else:
+            # Form has errors
+            messages.error(request, 'Please correct the errors below.')
     else:
         # GET request: Show empty registration form
-        form = UserCreationForm()
+        form = CustomUserCreationForm()
     
     # Render the registration template with the form
     return render(request, 'relationship_app/register.html', {'form': form})
@@ -243,41 +283,80 @@ def member_view(request):
 # CUSTOM PERMISSIONS-BASED VIEWS
 # =============================================================================
 
+@login_required
 @permission_required('relationship_app.can_add_book', raise_exception=True)
 def add_book(request):
     """
-    View for adding a new book - requires 'can_add_book' permission.
-    
-    BEGINNER EXPLANATION:
-    - @permission_required decorator checks if user has specific permission
-    - Only users with 'can_add_book' permission can access this view
-    - raise_exception=True means users without permission get a 403 error
-    - This view handles both showing the form (GET) and processing it (POST)
+    View for adding a new book using Django forms - requires 'can_add_book' permission.
     """
     if request.method == 'POST':
-        # User submitted the form to add a book
-        title = request.POST.get('title')
-        author_id = request.POST.get('author')
-        
-        if title and author_id:
-            try:
-                author = Author.objects.get(id=author_id)
-                book = Book.objects.create(title=title, author=author)
-                return redirect('relationship_app:list_books')
-            except Author.DoesNotExist:
-                error = "Selected author does not exist."
+        form = BookForm(request.POST)
+        if form.is_valid():
+            book = form.save()
+            messages.success(request, f'Book "{book.title}" was successfully added!')
+            return redirect('relationship_app:list_books')
         else:
-            error = "Title and author are required."
-        
-        return render(request, 'relationship_app/add_book.html', {
-            'authors': Author.objects.all(),
-            'error': error,
-        })
+            messages.error(request, 'Please correct the errors below.')
     else:
-        # GET request: Show the add book form
-        return render(request, 'relationship_app/add_book.html', {
-            'authors': Author.objects.all(),
-        })
+        form = BookForm()
+    
+    return render(request, 'relationship_app/add_book.html', {
+        'form': form,
+        'title': 'Add New Book',
+    })
+
+
+@login_required  
+def add_author(request):
+    """
+    View for adding a new author.
+    """
+    if request.method == 'POST':
+        form = AuthorForm(request.POST)
+        if form.is_valid():
+            author = form.save()
+            messages.success(request, f'Author "{author.name}" was successfully added!')
+            return redirect('relationship_app:list_authors')
+        else:
+            messages.error(request, 'Please correct the errors below.')
+    else:
+        form = AuthorForm()
+    
+    return render(request, 'relationship_app/add_author.html', {
+        'form': form,
+        'title': 'Add New Author',
+    })
+
+
+@login_required
+def list_authors(request):
+    """
+    View to list all authors with search functionality.
+    """
+    authors = Author.objects.all().order_by('name')
+    query = request.GET.get('q')
+    
+    if query:
+        authors = authors.filter(name__icontains=query)
+    
+    return render(request, 'relationship_app/list_authors.html', {
+        'authors': authors,
+        'query': query,
+    })
+
+
+@login_required
+def author_detail(request, author_id):
+    """
+    View to show details of a specific author and their books.
+    """
+    author = get_object_or_404(Author, id=author_id)
+    books = author.book_set.all()
+    
+    return render(request, 'relationship_app/author_detail.html', {
+        'author': author,
+        'books': books,
+    })
 
 
 @permission_required('relationship_app.can_change_book', raise_exception=True)

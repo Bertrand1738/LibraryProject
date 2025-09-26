@@ -17,6 +17,10 @@ from .views import list_books
 app_name = 'relationship_app'
 
 urlpatterns = [
+    # Home page for relationship_app
+    # URL: /relationship_app/ (root of the app)
+    path('', views.home, name='home'),
+    
     # Function-based view for listing all books
     # URL: /books/
     # When someone visits this URL, run the list_books function
@@ -63,6 +67,11 @@ urlpatterns = [
     
     # URL: /delete_book/1/ - Delete book with ID 1 (requires can_delete_book permission)
     path('delete_book/<int:book_id>/', views.delete_book, name='delete_book'),
+    
+    # Author management URLs
+    path('authors/', views.list_authors, name='list_authors'),
+    path('add_author/', views.add_author, name='add_author'),
+    path('author/<int:author_id>/', views.author_detail, name='author_detail'),
 ]
 
 """

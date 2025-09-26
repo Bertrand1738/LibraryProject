@@ -1,139 +1,134 @@
-<!-- register.html -->
-<!--
-BEGINNER EXPLANATION:
-- This template shows a registration form for new users
-- UserCreationForm includes username, password1, and password2 fields
-- Django automatically validates that passwords match
-- After successful registration, user is redirected and logged in
--->
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register - Library System</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 400px;
-            margin: 50px auto;
-            padding: 20px;
-            background-color: #f5f5f5;
-        }
-        .auth-container {
-            background-color: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        h1 {
-            color: #333;
-            text-align: center;
-            margin-bottom: 30px;
-        }
-        form {
-            margin-bottom: 20px;
-        }
-        label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: bold;
-            color: #555;
-        }
-        input[type="text"], input[type="password"] {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 15px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            box-sizing: border-box;
-        }
-        button {
-            width: 100%;
-            padding: 12px;
-            background-color: #28a745;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-        button:hover {
-            background-color: #218838;
-        }
-        .links {
-            text-align: center;
-            margin-top: 20px;
-        }
-        a {
-            color: #007bff;
-            text-decoration: none;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-        .errorlist {
-            color: #dc3545;
-            list-style: none;
-            padding: 0;
-            margin-bottom: 15px;
-        }
-        .helptext {
-            font-size: 12px;
-            color: #666;
-            margin-top: -10px;
-            margin-bottom: 15px;
-        }
-    </style>
-</head>
-<body>
-    <div class="auth-container">
+{% extends 'base.html' %}
+
+{% block title %}Register - LibraryProject{% endblock %}
+
+{% block extra_css %}
+<style>
+    .register-container {
+        max-width: 400px;
+        margin: 2rem auto;
+        padding: 0;
+    }
+    .register-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    .register-header h1 {
+        color: #333;
+        margin: 0;
+        font-size: 2rem;
+    }
+    .register-header p {
+        color: #666;
+        margin: 0.5rem 0 0 0;
+    }
+    .btn-register {
+        width: 100%;
+    }
+    .links {
+        text-align: center;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #eee;
+    }
+    .links a {
+        color: #667eea;
+        text-decoration: none;
+        margin: 0 0.5rem;
+    }
+    .links a:hover {
+        text-decoration: underline;
+    }
+    .info-box {
+        margin-top: 2rem;
+        padding: 1rem;
+        background: #e3f2fd;
+        border-radius: 5px;
+        font-size: 0.9rem;
+    }
+    .help-text {
+        font-size: 0.8rem;
+        color: #6c757d;
+        margin-top: 0.25rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="register-container">
+    <div class="register-header">
         <h1>📝 Create Account</h1>
+        <p>Join our library system to access books and features</p>
+    </div>
+
+    {% if form.errors %}
+    <div class="alert alert-danger">
+        {% for field in form %}
+            {% for error in field.errors %}
+                <div>{{ error }}</div>
+            {% endfor %}
+        {% endfor %}
+        {% for error in form.non_field_errors %}
+            <div>{{ error }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
         
-        <!-- Display any form errors -->
-        {% if form.errors %}
-            <ul class="errorlist">
-                {% for field, errors in form.errors.items %}
-                    {% for error in errors %}
-                        <li>{{ error }}</li>
-                    {% endfor %}
-                {% endfor %}
-            </ul>
-        {% endif %}
-        
-        <!-- Registration Form -->
-        <form method="post">
-            {% csrf_token %}
-            
-            <!-- Username Field -->
-            <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+        <!-- Username field -->
+        <div class="form-group">
+            <label for="{{ form.username.id_for_label }}">{{ form.username.label }}:</label>
             {{ form.username }}
             {% if form.username.help_text %}
-                <div class="helptext">{{ form.username.help_text }}</div>
+                <div class="help-text">{{ form.username.help_text }}</div>
             {% endif %}
-            
-            <!-- Password Field -->
-            <label for="{{ form.password1.id_for_label }}">{{ form.password1.label }}</label>
+        </div>
+
+        <!-- Email field -->
+        {% if form.email %}
+        <div class="form-group">
+            <label for="{{ form.email.id_for_label }}">{{ form.email.label }}:</label>
+            {{ form.email }}
+            {% if form.email.help_text %}
+                <div class="help-text">{{ form.email.help_text }}</div>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <!-- Password field -->
+        <div class="form-group">
+            <label for="{{ form.password1.id_for_label }}">{{ form.password1.label }}:</label>
             {{ form.password1 }}
             {% if form.password1.help_text %}
-                <div class="helptext">{{ form.password1.help_text }}</div>
+                <div class="help-text">{{ form.password1.help_text }}</div>
             {% endif %}
-            
-            <!-- Confirm Password Field -->
-            <label for="{{ form.password2.id_for_label }}">{{ form.password2.label }}</label>
+        </div>
+
+        <!-- Password confirmation field -->
+        <div class="form-group">
+            <label for="{{ form.password2.id_for_label }}">{{ form.password2.label }}:</label>
             {{ form.password2 }}
             {% if form.password2.help_text %}
-                <div class="helptext">{{ form.password2.help_text }}</div>
+                <div class="help-text">{{ form.password2.help_text }}</div>
             {% endif %}
-            
-            <button type="submit">Create Account</button>
-        </form>
-        
-        <!-- Navigation Links -->
-        <div class="links">
-            <p>Already have an account? <a href="{% url 'relationship_app:login' %}">Login here</a></p>
-            <p><a href="{% url 'relationship_app:list_books' %}">← Back to Books</a></p>
         </div>
+
+        <button type="submit" class="btn btn-register">Create Account</button>
+    </form>
+
+    <div class="links">
+        <a href="{% url 'relationship_app:login' %}">Already have an account? Login here</a>
+        <br><br>
+        <a href="{% url 'relationship_app:home' %}">← Back to Home</a>
     </div>
-</body>
-</html>
+
+    <div class="info-box">
+        <strong>ℹ️ After Registration:</strong><br>
+        • You'll be automatically logged in<br>
+        • Contact admin for special permissions<br>
+        • Default role: Member (view-only access)
+    </div>
+</div>
+{% endblock %}

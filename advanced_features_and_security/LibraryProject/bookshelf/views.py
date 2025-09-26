@@ -18,6 +18,34 @@ import logging
 # Set up security logging
 security_logger = logging.getLogger('django.security')
 
+@login_required
+def bookshelf_home(request):
+    """
+    Home page for the bookshelf application.
+    Displays overview and navigation options.
+    """
+    # Get some statistics
+    total_books = Book.objects.count()
+    user_permissions = []
+    
+    # Check user permissions
+    if request.user.has_perm('bookshelf.can_view'):
+        user_permissions.append('Can view books')
+    if request.user.has_perm('bookshelf.can_create'):
+        user_permissions.append('Can create books')
+    if request.user.has_perm('bookshelf.can_edit'):
+        user_permissions.append('Can edit books')
+    if request.user.has_perm('bookshelf.can_delete'):
+        user_permissions.append('Can delete books')
+    
+    context = {
+        'total_books': total_books,
+        'user_permissions': user_permissions,
+        'user': request.user,
+    }
+    
+    return render(request, 'bookshelf/home.html', context)
+
 # Create your views here.
 
 @login_required

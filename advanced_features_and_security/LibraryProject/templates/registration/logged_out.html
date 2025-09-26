@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Logged Out - LibraryProject{% endblock %}
+
+{% block extra_css %}
+<style>
+    .logout-container {
+        max-width: 400px;
+        margin: 2rem auto;
+        text-align: center;
+    }
+    .logout-header {
+        margin-bottom: 2rem;
+    }
+    .logout-header h1 {
+        color: #333;
+        margin: 0;
+        font-size: 2rem;
+    }
+    .logout-header p {
+        color: #666;
+        margin: 0.5rem 0 0 0;
+    }
+    .links {
+        margin-top: 1.5rem;
+    }
+    .links a {
+        display: inline-block;
+        margin: 0.5rem;
+    }
+    .security-note {
+        margin-top: 2rem;
+        padding: 1rem;
+        background: #f8f9fa;
+        border-radius: 5px;
+        font-size: 0.9rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="logout-container">
+    <div class="logout-header">
+        <h1>👋 Logged Out</h1>
+        <p>You have been successfully logged out</p>
+    </div>
+
+    <div class="alert alert-success">
+        <strong>✅ Success!</strong><br>
+        You have been safely logged out of LibraryProject.
+    </div>
+
+    <div class="links">
+        <a href="/accounts/login/" class="btn">🔐 Login Again</a>
+        <a href="/" class="btn btn-secondary">🏠 Back to Home</a>
+    </div>
+
+    <div class="security-note">
+        <p><strong>🔒 Security Note:</strong><br>
+        Your session has been cleared. For security, close your browser if you're on a shared computer.</p>
+    </div>
+</div>
+{% endblock %}

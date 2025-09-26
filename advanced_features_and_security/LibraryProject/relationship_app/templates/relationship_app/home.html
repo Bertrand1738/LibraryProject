@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}Relationship App - Home{% endblock %}
+
+{% block content %}
+<h1>📚 Relationship App - Home</h1>
+
+<p>Welcome to the Relationship App! This application demonstrates Django's database relationships and query capabilities.</p>
+
+<div class="grid">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">📖 Book Management</h3>
+        </div>
+        <div class="card-body">
+            <p>Explore our book collection and library relationships.</p>
+            <a href="{% url 'relationship_app:list_books' %}" class="btn mb-2">📚 View All Books</a>
+            <a href="{% url 'relationship_app:book_list_with_permissions' %}" class="btn mb-2">🔐 Books with Permissions</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'relationship_app:add_book' %}" class="btn btn-success mb-2">➕ Add New Book</a>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">✍️ Author Management</h3>
+        </div>
+        <div class="card-body">
+            <p>Manage authors and their book collections.</p>
+            <a href="{% url 'relationship_app:list_authors' %}" class="btn mb-2">👥 View All Authors</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'relationship_app:add_author' %}" class="btn btn-success mb-2">➕ Add New Author</a>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">🏛️ Library Management</h3>
+        </div>
+        <div class="card-body">
+            <p>Access library details and management features.</p>
+            <a href="{% url 'relationship_app:library_detail' pk=1 %}" class="btn mb-2">🏛️ Library Details</a>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">👥 User Management</h3>
+        </div>
+        <div class="card-body">
+            <p>Role-based access control and user management.</p>
+            {% if user.is_authenticated %}
+                {% if user.is_staff %}
+                    <a href="{% url 'relationship_app:admin_view' %}" class="btn mb-2">👨‍💼 Admin View</a>
+                {% endif %}
+                {% if 'Librarians' in user.groups.all|join:', ' %}
+                    <a href="{% url 'relationship_app:librarian_view' %}" class="btn mb-2">👨‍🏫 Librarian View</a>
+                {% endif %}
+                <a href="{% url 'relationship_app:member_view' %}" class="btn mb-2">👤 Member View</a>
+            {% else %}
+                <a href="{% url 'relationship_app:login' %}" class="btn mb-2">🔑 Login</a>
+                <a href="{% url 'relationship_app:register' %}" class="btn mb-2">📝 Register</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body text-center">
+        {% if user.is_authenticated %}
+            <p>👋 Welcome back, <strong>{{ user.username }}</strong>!</p>
+            <a href="{% url 'relationship_app:logout' %}" class="btn btn-danger">🚪 Logout</a>
+        {% else %}
+            <p>Please login or register to access all features.</p>
+            <a href="{% url 'relationship_app:login' %}" class="btn">🔑 Login</a>
+            <a href="{% url 'relationship_app:register' %}" class="btn btn-secondary">📝 Register</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="text-center mt-3">
+    <a href="/" class="btn btn-secondary">← Back to Main Site</a>
+</div>
+{% endblock %}

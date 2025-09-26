@@ -59,7 +59,7 @@ ROOT_URLCONF = 'LibraryProject.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -145,10 +145,7 @@ MEDIA_ROOT = BASE_DIR / 'media'
 # 1. CROSS-SITE REQUEST FORGERY (CSRF) PROTECTION
 # ================================================
 # CSRF tokens prevent malicious sites from submitting forms to your site
-CSRF_COOKIE_SECURE = True  # Only send CSRF cookies over HTTPS
-CSRF_COOKIE_HTTPONLY = True  # Prevent JavaScript access to CSRF cookie
-CSRF_COOKIE_SAMESITE = 'Strict'  # Strict same-site policy for CSRF cookies
-CSRF_USE_SESSIONS = True  # Store CSRF token in session instead of cookie
+# (CSRF settings are configured in the proper section below)
 
 # 2. SESSION AND COOKIE SECURITY
 # ===============================
@@ -213,6 +210,9 @@ SECURITY_HEADERS = {
     'Permissions-Policy': 'geolocation=(), microphone=(), camera=()',  # Feature Policy
 }
 
+# Note: SECURE_PROXY_SSL_HEADER is configured separately below for reverse proxy support
+# SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
 # Content Security Policy is configured separately below
 # These headers work together to create multiple layers of security
 
@@ -234,6 +234,7 @@ SECURE_HSTS_PRELOAD = True  # Allow browsers to preload HSTS for this domain
 
 # Secure Proxy Headers
 # Important for deployment behind reverse proxies (nginx, load balancers)
+# This setting tells Django to trust the X-Forwarded-Proto header from reverse proxies
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 # Additional HTTPS Security Settings
@@ -345,3 +346,8 @@ LOGGING = {
         },
     },
 }
+
+# Authentication Settings
+LOGIN_URL = '/accounts/login/'
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/'

@@ -1,0 +1,35 @@
+# Django LibraryProject - Production Requirements (Minimal)
+# Essential packages only for production deployment
+
+# Core Django Framework
+Django==4.2.24
+
+# Security Extensions
+django-csp==4.0
+bcrypt==4.3.0
+cryptography==45.0.5
+
+# Database Support
+psycopg2-binary==2.9.10
+
+# ASGI Support
+asgiref==3.9.1
+
+# Configuration Management
+python-decouple==3.8
+
+# Caching (if using Redis)
+redis==6.0.0
+django-redis==6.0.0
+
+# Security and Authentication
+PyJWT==2.10.1
+
+# Static Files Processing
+Pillow==11.2.1
+
+# Essential Utilities
+python-dateutil==2.9.0.post0
+pytz==2025.2
+sqlparse==0.5.3
+certifi==2025.4.26

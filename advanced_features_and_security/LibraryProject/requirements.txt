@@ -1,0 +1,77 @@
+# Django LibraryProject - Requirements
+# Core Django Framework and Extensions
+Django==4.2.24
+django-cors-headers==4.7.0
+django-csp==4.0
+django-filter==25.1
+django-redis==6.0.0
+django-taggit==6.1.0
+
+# Django REST Framework (if using API endpoints)
+djangorestframework==3.16.0
+djangorestframework-simplejwt==5.5.1
+drf-nested-routers==0.94.2
+
+# Database Adapters
+mysqlclient==2.2.7
+psycopg2-binary==2.9.10
+
+# Security and Authentication
+bcrypt==4.3.0
+cryptography==45.0.5
+PyJWT==2.10.1
+
+# Web Server and ASGI
+asgiref==3.9.1
+
+# Configuration Management
+python-decouple==3.8
+python-dotenv==1.1.0
+
+# Caching
+redis==6.4.0
+
+# Data Processing and Analysis
+pandas==2.2.3
+numpy==2.2.5
+
+# Template and Content Processing
+beautifulsoup4==4.13.4
+bleach==6.2.0
+MarkupSafe==3.0.2
+
+# HTTP Requests
+requests==2.32.3
+urllib3==1.26.20
+
+# Date and Time Utilities
+python-dateutil==2.9.0.post0
+pytz==2025.2
+
+# File and Data Formats
+PyYAML==6.0.2
+openpyxl==3.1.5
+
+# Development and Debugging Tools
+ipython==9.2.0
+jupyter==1.1.1
+
+# Deployment and Production
+setuptools==80.3.1
+wheel==0.45.1
+
+# Static Files and Storage
+Pillow==11.2.1
+
+# Text Processing
+charset-normalizer==3.4.2
+idna==3.10
+
+# Security Headers
+certifi==2025.4.26
+
+# Environment and OS Utilities
+colorama==0.4.6
+
+# SQL Parsing
+sqlparse==0.5.3

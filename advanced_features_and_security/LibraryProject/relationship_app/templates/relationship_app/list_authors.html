@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Authors List{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="header-section">
+        <h1>✍️ Authors</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'relationship_app:home' %}">Home</a></li>
+                <li class="breadcrumb-item active">Authors</li>
+            </ol>
+        </nav>
+    </div>
+    
+    <!-- Search and Add Section -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <form method="get" class="d-flex">
+                        <input type="text" name="q" value="{{ query }}" 
+                               placeholder="Search authors..." class="form-control me-2">
+                        <button type="submit" class="btn btn-outline-primary">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </form>
+                </div>
+                <div class="col-md-4 text-end">
+                    <a href="{% url 'relationship_app:add_author' %}" class="btn btn-success">
+                        <i class="fas fa-plus"></i> Add New Author
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Authors List -->
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h3>📚 Authors List</h3>
+            <span class="badge badge-primary">{{ authors|length }} author{{ authors|length|pluralize }}</span>
+        </div>
+        <div class="card-body">
+            {% if authors %}
+                <div class="row">
+                    {% for author in authors %}
+                    <div class="col-md-6 col-lg-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">
+                                    <a href="{% url 'relationship_app:author_detail' author.id %}" 
+                                       class="text-decoration-none">
+                                        {{ author.name }}
+                                    </a>
+                                </h5>
+                                <p class="card-text text-muted">
+                                    <small>
+                                        {% with book_count=author.book_set.count %}
+                                            {{ book_count }} book{{ book_count|pluralize }}
+                                        {% endwith %}
+                                    </small>
+                                </p>
+                                <div class="mt-auto">
+                                    <a href="{% url 'relationship_app:author_detail' author.id %}" 
+                                       class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-eye"></i> View Details
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    {% if query %}
+                        <div class="alert alert-info">
+                            <i class="fas fa-search"></i>
+                            <h5>No authors found for "{{ query }}"</h5>
+                            <p class="mb-0">Try a different search term or browse all authors.</p>
+                            <a href="{% url 'relationship_app:list_authors' %}" class="btn btn-outline-primary mt-2">
+                                Show All Authors
+                            </a>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h5>No Authors Available</h5>
+                            <p class="mb-0">There are no authors in the system yet.</p>
+                            <a href="{% url 'relationship_app:add_author' %}" class="btn btn-success mt-2">
+                                <i class="fas fa-plus"></i> Add First Author
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card mt-4">
+        <div class="card-header">
+            <h3>🔗 Quick Actions</h3>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3 mb-2">
+                    <a href="{% url 'relationship_app:add_author' %}" class="btn btn-success w-100">
+                        <i class="fas fa-plus"></i> Add Author
+                    </a>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <a href="{% url 'relationship_app:add_book' %}" class="btn btn-primary w-100">
+                        <i class="fas fa-book-plus"></i> Add Book
+                    </a>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <a href="{% url 'relationship_app:list_books' %}" class="btn btn-info w-100">
+                        <i class="fas fa-book"></i> View Books
+                    </a>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <a href="{% url 'relationship_app:home' %}" class="btn btn-outline-secondary w-100">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

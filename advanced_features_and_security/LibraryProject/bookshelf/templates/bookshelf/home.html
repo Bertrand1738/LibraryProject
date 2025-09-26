@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Bookshelf - Home{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="header-section">
+        <h1>📚 Bookshelf Application</h1>
+        <p class="lead">Secure book management with advanced permissions and features.</p>
+    </div>
+
+    <!-- User Info Section -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h3>👤 User Information</h3>
+        </div>
+        <div class="card-body">
+            <p><strong>Username:</strong> {{ user.username }}</p>
+            <p><strong>Email:</strong> {{ user.email|default:"Not provided" }}</p>
+            <p><strong>User Type:</strong> 
+                {% if user.is_superuser %}
+                    <span class="badge badge-danger">Superuser</span>
+                {% elif user.is_staff %}
+                    <span class="badge badge-warning">Staff</span>
+                {% else %}
+                    <span class="badge badge-info">Regular User</span>
+                {% endif %}
+            </p>
+        </div>
+    </div>
+
+    <!-- Statistics Section -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h3>📊 Statistics</h3>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="stat-box">
+                        <h4>{{ total_books }}</h4>
+                        <p>Total Books</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="stat-box">
+                        <h4>{{ user_permissions|length }}</h4>
+                        <p>Your Permissions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Permissions Section -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h3>🔐 Your Permissions</h3>
+        </div>
+        <div class="card-body">
+            {% if user_permissions %}
+                <ul class="list-group">
+                    {% for permission in user_permissions %}
+                    <li class="list-group-item">
+                        <i class="fas fa-check text-success"></i> {{ permission }}
+                    </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    You don't have any specific bookshelf permissions. Contact your administrator to request access.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Navigation Section -->
+    <div class="card">
+        <div class="card-header">
+            <h3>🧭 Navigation</h3>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                {% if 'Can view books' in user_permissions %}
+                <div class="col-md-4 mb-3">
+                    <div class="nav-card">
+                        <h5>📖 View Books</h5>
+                        <p>Browse and search through the book collection</p>
+                        <a href="{% url 'book_list' %}" class="btn btn-primary">View Books</a>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if 'Can create books' in user_permissions %}
+                <div class="col-md-4 mb-3">
+                    <div class="nav-card">
+                        <h5>➕ Add Book</h5>
+                        <p>Add a new book to the collection</p>
+                        <a href="{% url 'book_create' %}" class="btn btn-success">Add Book</a>
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="col-md-4 mb-3">
+                    <div class="nav-card">
+                        <h5>🔍 Search</h5>
+                        <p>Advanced book search functionality</p>
+                        <a href="{% url 'book_search' %}" class="btn btn-info">Search Books</a>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <div class="nav-card">
+                        <h5>🔐 Security Check</h5>
+                        <p>Test security features and permissions</p>
+                        <a href="{% url 'permissions_check' %}" class="btn btn-warning">Security Check</a>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <div class="nav-card">
+                        <h5>📋 Example Form</h5>
+                        <p>Demonstration of secure form handling</p>
+                        <a href="{% url 'example_form' %}" class="btn btn-secondary">Example Form</a>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <div class="nav-card">
+                        <h5>🏠 Main Site</h5>
+                        <p>Return to the main LibraryProject homepage</p>
+                        <a href="/" class="btn btn-outline-primary">Main Site</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.stat-box {
+    text-align: center;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.stat-box h4 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #007bff;
+    margin: 0;
+}
+
+.stat-box p {
+    margin: 5px 0 0 0;
+    color: #6c757d;
+}
+
+.nav-card {
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 15px;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.nav-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.nav-card h5 {
+    margin-bottom: 10px;
+    color: #495057;
+}
+
+.nav-card p {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-bottom: 15px;
+}
+
+.badge {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+}
+
+.badge-danger { background-color: #dc3545; color: white; }
+.badge-warning { background-color: #ffc107; color: #212529; }
+.badge-info { background-color: #17a2b8; color: white; }
+</style>
+{% endblock %}

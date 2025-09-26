@@ -53,3 +53,6 @@ Traceback (most recent call last):
   File "C:\Users\pc\AppData\Roaming\Python\Python313\site-packages\django\http\request.py", line 202, in get_host
     raise DisallowedHost(msg)
 django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'testserver'. You may need to add 'testserver' to ALLOWED_HOSTS.
+Forbidden (CSRF cookie not set.): /relationship_app/register/
+Forbidden (CSRF cookie not set.): /relationship_app/register/
+Forbidden (CSRF cookie not set.): /relationship_app/register/

@@ -1,5 +1,4 @@
 {% extends 'bookshelf/base.html' %}
-{% load widget_tweaks %}
 
 {% block title %}Example Form - Security Demo{% endblock %}
 
@@ -49,7 +48,7 @@
                                     {{ form.name.label }}
                                     <span class="text-danger">*</span>
                                 </label>
-                                {{ form.name|add_class:"form-control" }}
+                                {{ form.name }}
                                 {% if form.name.errors %}
                                     <div class="invalid-feedback d-block">
                                         {% for error in form.name.errors %}
@@ -68,7 +67,7 @@
                                     {{ form.email.label }}
                                     <span class="text-danger">*</span>
                                 </label>
-                                {{ form.email|add_class:"form-control" }}
+                                {{ form.email }}
                                 {% if form.email.errors %}
                                     <div class="invalid-feedback d-block">
                                         {% for error in form.email.errors %}
@@ -87,7 +86,7 @@
                             <label for="{{ form.message.id_for_label }}" class="form-label">
                                 {{ form.message.label }}
                             </label>
-                            {{ form.message|add_class:"form-control" }}
+                            {{ form.message }}
                             {% if form.message.errors %}
                                 <div class="invalid-feedback d-block">
                                     {% for error in form.message.errors %}
@@ -103,7 +102,7 @@
                         <!-- Terms Agreement -->
                         <div class="mb-3">
                             <div class="form-check">
-                                {{ form.agree_terms|add_class:"form-check-input" }}
+                                {{ form.agree_terms }}
                                 <label class="form-check-label" for="{{ form.agree_terms.id_for_label }}">
                                     {{ form.agree_terms.label }}
                                     <span class="text-danger">*</span>

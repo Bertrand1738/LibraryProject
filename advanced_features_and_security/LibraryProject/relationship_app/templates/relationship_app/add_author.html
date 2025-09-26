@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ title|default:"Add Author" }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="header-section">
+        <h1>✍️ {{ title|default:"Add New Author" }}</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'relationship_app:home' %}">Home</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'relationship_app:list_authors' %}">Authors</a></li>
+                <li class="breadcrumb-item active">Add Author</li>
+            </ol>
+        </nav>
+    </div>
+    
+    <!-- Form Card -->
+    <div class="card">
+        <div class="card-header">
+            <h3>📝 Author Information</h3>
+        </div>
+        <div class="card-body">
+            <form method="post" class="needs-validation" novalidate>
+                {% csrf_token %}
+                
+                <div class="form-group mb-3">
+                    <label for="{{ form.name.id_for_label }}" class="form-label">
+                        <strong>{{ form.name.label }}</strong>
+                    </label>
+                    {{ form.name }}
+                    {% if form.name.errors %}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.name.errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                    <div class="form-text">
+                        Enter the full name of the author (e.g., "Jane Austen", "J.K. Rowling")
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-plus"></i> Add Author
+                    </button>
+                    <a href="{% url 'relationship_app:list_authors' %}" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="card mt-4">
+        <div class="card-header">
+            <h3>🔗 Quick Actions</h3>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4 mb-2">
+                    <a href="{% url 'relationship_app:list_authors' %}" class="btn btn-outline-primary w-100">
+                        <i class="fas fa-users"></i> View All Authors
+                    </a>
+                </div>
+                <div class="col-md-4 mb-2">
+                    <a href="{% url 'relationship_app:add_book' %}" class="btn btn-outline-success w-100">
+                        <i class="fas fa-book-plus"></i> Add Book
+                    </a>
+                </div>
+                <div class="col-md-4 mb-2">
+                    <a href="{% url 'relationship_app:list_books' %}" class="btn btn-outline-info w-100">
+                        <i class="fas fa-book"></i> View Books
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Instructions -->
+    <div class="alert alert-info mt-4">
+        <h5><i class="fas fa-info-circle"></i> Instructions:</h5>
+        <ul class="mb-0">
+            <li>Enter the author's full name as it should appear in the system</li>
+            <li>Author names must be unique (no duplicates allowed)</li>
+            <li>After adding an author, you can create books and assign them to this author</li>
+            <li>Click "Add Author" to save the new author to the system</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

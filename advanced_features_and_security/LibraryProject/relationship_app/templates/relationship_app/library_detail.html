@@ -1,64 +1,80 @@
-<!-- library_detail.html -->
-<!--
-BEGINNER EXPLANATION:
-- This template shows details for one specific library
-- The 'library' variable comes automatically from DetailView
-- library.books.all gets all books related to this library (ManyToMany relationship)
-- We loop through the books and display their information
--->
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ library.name }} - Library Detail</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 40px; }
-        h1 { color: #333; border-bottom: 2px solid #007bff; padding-bottom: 10px; }
-        h2 { color: #555; }
-        ul { line-height: 1.6; }
-        li { margin-bottom: 8px; padding: 5px; background-color: #f8f9fa; border-radius: 4px; }
-        .no-books { color: #6c757d; font-style: italic; }
-        .nav-links { margin-top: 20px; padding-top: 20px; border-top: 1px solid #ccc; }
-    </style>
-</head>
-<body>
-    <h1>Library: {{ library.name }}</h1>
-    
-    <h2>Books in this Library:</h2>
-    
-    <!-- Check if the library has any books -->
-    {% if library.books.all %}
-        <ul>
-            <!-- Loop through all books in this library -->
-            {% for book in library.books.all %}
-                <li>
-                    <strong>{{ book.title }}</strong> by {{ book.author.name }}
-                    <!-- Note: The original template mentioned publication_year, but our model doesn't have it -->
-                    <!-- If you want to add publication year, you'd need to add it to the Book model -->
-                </li>
-            {% endfor %}
-        </ul>
-        <p><em>Total books in this library: {{ library.books.all|length }}</em></p>
-    {% else %}
-        <p class="no-books">No books are currently available in this library.</p>
-    {% endif %}
-    
-    <!-- Navigation links -->
-    <div class="nav-links">
-        <p>
-            <a href="{% url 'relationship_app:list_books' %}">← Back to All Books</a> |
-            <a href="{% url 'admin:index' %}">Admin Panel</a>
-        </p>
-        <p>
-            {% if user.is_authenticated %}
-                Welcome, {{ user.username }}! |
-                <a href="{% url 'relationship_app:logout' %}">Logout</a>
-            {% else %}
-                <a href="{% url 'relationship_app:login' %}">Login</a> |
-                <a href="{% url 'relationship_app:register' %}">Register</a>
-            {% endif %}
-        </p>
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ library.name }} - Library Detail{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="header-section">
+        <h1>🏛️ Library: {{ library.name }}</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'relationship_app:home' %}">Home</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'relationship_app:list_books' %}">Books</a></li>
+                <li class="breadcrumb-item active">{{ library.name }}</li>
+            </ol>
+        </nav>
     </div>
-</body>
-</html>
+    
+    <!-- Library Information Card -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h3>📚 Library Information</h3>
+        </div>
+        <div class="card-body">
+            <h4 class="card-title">{{ library.name }}</h4>
+            <p class="text-muted">Library ID: #{{ library.id }}</p>
+        </div>
+    </div>
+
+    <!-- Books Section -->
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h3>📖 Books in this Library</h3>
+            <span class="badge badge-primary">{{ library.books.all|length }} books</span>
+        </div>
+        <div class="card-body">
+            {% if library.books.all %}
+                <div class="row">
+                    {% for book in library.books.all %}
+                    <div class="col-md-6 col-lg-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ book.title }}</h5>
+                                <p class="card-text">
+                                    <strong>Author:</strong> {{ book.author.name }}<br>
+                                    {% if book.publication_year %}
+                                    <strong>Published:</strong> {{ book.publication_year }}<br>
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="alert alert-info text-center">
+                    <i class="fas fa-info-circle"></i>
+                    <h5>No Books Available</h5>
+                    <p class="mb-0">This library currently has no books in its collection.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="mt-4 text-center">
+        <a href="{% url 'relationship_app:list_books' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to All Books
+        </a>
+        <a href="{% url 'relationship_app:home' %}" class="btn btn-primary">
+            <i class="fas fa-home"></i> Home
+        </a>
+        {% if user.is_staff %}
+        <a href="{% url 'admin:index' %}" class="btn btn-warning">
+            <i class="fas fa-cog"></i> Admin Panel
+        </a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
